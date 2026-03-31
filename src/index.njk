@@ -1,0 +1,266 @@
+---
+layout: base.njk
+title: San Diego Urbanists
+description: A coalition of organizations working for better housing, transit, and streets in San Diego.
+---
+
+{# ─── NAVIGATION ─────────────────────────────────────────────────── #}
+<header class="fixed top-0 inset-x-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-white/10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <a href="#" class="text-white font-bold text-lg tracking-tight">SD Urbanists</a>
+    <nav class="hidden sm:flex items-center gap-6 text-sm text-slate-300">
+      <a href="#organizations" class="hover:text-white transition-colors">Organizations</a>
+      <a href="#quiz" class="hover:text-white transition-colors">Find Your Fit</a>
+      <a href="#about" class="hover:text-white transition-colors">About</a>
+    </nav>
+    <a href="#quiz"
+       class="text-sm font-semibold px-4 py-2 rounded-full bg-blue-500 hover:bg-blue-400 text-white transition-colors">
+      Take the Quiz
+    </a>
+  </div>
+</header>
+
+{# ─── HERO ────────────────────────────────────────────────────────── #}
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-900">
+  {# Background gradient #}
+  <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900"></div>
+  {# Decorative blobs #}
+  <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 text-blue-300 text-sm font-medium mb-8">
+      <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+      San Diego, California
+    </div>
+
+    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-tight tracking-tight mb-6">
+      Building a Better<br />
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
+        San Diego
+      </span>
+    </h1>
+
+    <p class="text-xl sm:text-2xl text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
+      A coalition of organizations working for more housing, better transit,
+      safer streets, and vibrant neighborhoods across our region.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#organizations"
+         class="px-8 py-4 rounded-full bg-white text-slate-900 font-semibold text-lg hover:bg-blue-50 transition-colors shadow-lg">
+        Meet the Organizations
+      </a>
+      <a href="#quiz"
+         class="px-8 py-4 rounded-full border border-white/20 text-white font-semibold text-lg hover:bg-white/10 transition-colors">
+        Find Your Fit &rarr;
+      </a>
+    </div>
+  </div>
+
+  {# Scroll indicator #}
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-400 animate-bounce">
+    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </div>
+</section>
+
+{# ─── ISSUES BANNER ───────────────────────────────────────────────── #}
+<section class="bg-slate-800 border-y border-slate-700">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+    <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-slate-300 text-sm font-medium">
+      <span class="flex items-center gap-2"><span class="text-xl">🏘️</span> More Housing</span>
+      <span class="text-slate-600 hidden sm:block">|</span>
+      <span class="flex items-center gap-2"><span class="text-xl">🚌</span> Better Transit</span>
+      <span class="text-slate-600 hidden sm:block">|</span>
+      <span class="flex items-center gap-2"><span class="text-xl">🚲</span> Safer Streets</span>
+      <span class="text-slate-600 hidden sm:block">|</span>
+      <span class="flex items-center gap-2"><span class="text-xl">🌆</span> Walkable Places</span>
+      <span class="text-slate-600 hidden sm:block">|</span>
+      <span class="flex items-center gap-2"><span class="text-xl">🌱</span> Climate Action</span>
+    </div>
+  </div>
+</section>
+
+{# ─── ORGANIZATIONS ───────────────────────────────────────────────── #}
+<section id="organizations" class="py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl sm:text-5xl font-extrabold text-slate-900 mb-4">Our Organizations</h2>
+      <p class="text-xl text-slate-500 max-w-2xl mx-auto">
+        Each group focuses on a different piece of the urbanism puzzle.
+        Together, we're reshaping San Diego.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for org in collections.organizations %}
+      <a href="{{ org.data.url }}"
+         target="_blank"
+         rel="noopener noreferrer"
+         data-tags="{{ org.data.tags | join(',') }}"
+         class="org-card group flex flex-col p-6 rounded-2xl border border-slate-200 hover:border-blue-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-200 bg-white">
+        <div class="flex items-start justify-between mb-4">
+          <h3 class="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-tight pr-2">
+            {{ org.data.name }}
+          </h3>
+          <svg class="w-5 h-5 text-slate-300 group-hover:text-blue-400 transition-colors flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </div>
+
+        <p class="text-slate-500 text-sm font-medium mb-3">{{ org.data.shortDescription }}</p>
+        <p class="text-slate-700 text-sm leading-relaxed flex-1 mb-4">{{ org.data.description }}</p>
+
+        <div class="flex flex-wrap gap-2 mt-auto pt-2 border-t border-slate-100">
+          {% for tag in org.data.tags %}
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full {{ tag | tagColor }}">
+            {{ tag | tagLabel }}
+          </span>
+          {% endfor %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ─── QUIZ ────────────────────────────────────────────────────────── #}
+<section id="quiz" class="py-24 bg-slate-50">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6"
+       x-data="{
+         selected: [],
+         toggle(id) {
+           if (this.selected.includes(id)) {
+             this.selected = this.selected.filter(t => t !== id);
+           } else {
+             this.selected.push(id);
+           }
+         },
+         isSelected(id) { return this.selected.includes(id); },
+         reset() { this.selected = []; },
+         matchesOrg(tagsStr) {
+           if (this.selected.length === 0) return true;
+           const tags = tagsStr.split(',');
+           return this.selected.some(s => tags.includes(s));
+         }
+       }">
+
+    <div class="text-center mb-12">
+      <h2 class="text-4xl sm:text-5xl font-extrabold text-slate-900 mb-4">
+        {{ quiz.title }}
+      </h2>
+      <p class="text-xl text-slate-500">{{ quiz.subtitle }}</p>
+    </div>
+
+    {# Topic selector #}
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-12">
+      {% for topic in quiz.topics %}
+      <button
+        @click="toggle('{{ topic.id }}')"
+        :class="isSelected('{{ topic.id }}')
+          ? 'border-blue-500 bg-blue-50 ring-2 ring-blue-500 ring-offset-1 text-slate-900'
+          : 'border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50/50'"
+        class="flex flex-col items-start p-4 rounded-xl border-2 transition-all duration-150 text-left">
+        <span class="text-2xl mb-2">{{ topic.icon }}</span>
+        <span class="font-semibold text-sm">{{ topic.label }}</span>
+        <span class="text-xs text-slate-500 mt-0.5">{{ topic.description }}</span>
+      </button>
+      {% endfor %}
+    </div>
+
+    {# Filtered results header #}
+    <div class="flex items-center justify-between mb-6">
+      <p class="text-slate-600 text-sm font-medium">
+        <span x-show="selected.length === 0">Showing all organizations</span>
+        <span x-show="selected.length > 0" x-cloak>
+          Showing organizations matching your interests
+        </span>
+      </p>
+      <button
+        x-show="selected.length > 0"
+        x-cloak
+        @click="reset()"
+        class="text-sm text-blue-600 hover:text-blue-800 font-medium transition-colors">
+        Clear filters &times;
+      </button>
+    </div>
+
+    {# Filtered org cards #}
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {% for org in collections.organizations %}
+      <a href="{{ org.data.url }}"
+         target="_blank"
+         rel="noopener noreferrer"
+         x-show="matchesOrg('{{ org.data.tags | join(',') }}')"
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 scale-95"
+         x-transition:enter-end="opacity-100 scale-100"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100 scale-100"
+         x-transition:leave-end="opacity-0 scale-95"
+         class="group flex items-start gap-4 p-5 rounded-xl bg-white border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all duration-200">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 mb-1">
+            <h3 class="font-bold text-slate-900 group-hover:text-blue-700 transition-colors truncate">
+              {{ org.data.name }}
+            </h3>
+            <svg class="w-4 h-4 text-slate-300 group-hover:text-blue-400 flex-shrink-0 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </div>
+          <p class="text-slate-500 text-sm">{{ org.data.shortDescription }}</p>
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            {% for tag in org.data.tags %}
+            <span class="text-xs font-medium px-2 py-0.5 rounded-full {{ tag | tagColor }}">
+              {{ tag | tagLabel }}
+            </span>
+            {% endfor %}
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ─── ABOUT ───────────────────────────────────────────────────────── #}
+<section id="about" class="py-24 bg-slate-900 text-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+    <h2 class="text-4xl font-extrabold mb-6">About San Diego Urbanists</h2>
+    <p class="text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto mb-8">
+      San Diego Urbanists is an umbrella network connecting organizations that
+      share a vision: a San Diego where everyone can afford to live, get around
+      without a car, and enjoy vibrant, walkable neighborhoods.
+    </p>
+    <p class="text-slate-400 leading-relaxed max-w-2xl mx-auto">
+      Each member organization works on different aspects of that vision —
+      from housing policy and cycling infrastructure to climate action and
+      neighborhood placemaking. Together, we're greater than the sum of our parts.
+    </p>
+  </div>
+</section>
+
+{# ─── FOOTER ──────────────────────────────────────────────────────── #}
+<footer class="bg-slate-950 text-slate-500 py-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+      <span class="text-white font-bold text-lg">San Diego Urbanists</span>
+      <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+        {% for org in collections.organizations %}
+        <a href="{{ org.data.url }}" target="_blank" rel="noopener noreferrer"
+           class="hover:text-white transition-colors">{{ org.data.name }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="border-t border-slate-800 pt-6 text-center text-xs text-slate-600">
+      &copy; {{ "now" | date("Y") if false else "2025" }} San Diego Urbanists &mdash;
+      A coalition for a better region.
+    </div>
+  </div>
+</footer>
+
+<style>
+  [x-cloak] { display: none !important; }
+</style>

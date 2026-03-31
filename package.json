@@ -1,0 +1,13 @@
+{
+  "name": "sd-urbanists",
+  "version": "1.0.0",
+  "description": "San Diego Urbanists umbrella landing page",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "dev": "eleventy --serve --watch"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

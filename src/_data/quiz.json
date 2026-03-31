@@ -1,0 +1,42 @@
+{
+  "title": "Find Your Organizations",
+  "subtitle": "Tell us what you care about and we'll match you with the right groups.",
+  "topics": [
+    {
+      "id": "housing",
+      "label": "Housing Affordability",
+      "description": "More homes, lower rents, smarter zoning",
+      "icon": "🏘️"
+    },
+    {
+      "id": "transit",
+      "label": "Public Transit",
+      "description": "Better buses, trolleys, and trains across the region",
+      "icon": "🚌"
+    },
+    {
+      "id": "bike",
+      "label": "Cycling Infrastructure",
+      "description": "Protected bike lanes and connected networks",
+      "icon": "🚲"
+    },
+    {
+      "id": "safety",
+      "label": "Street Safety",
+      "description": "Vision Zero — ending traffic deaths and serious injuries",
+      "icon": "🛡️"
+    },
+    {
+      "id": "placemaking",
+      "label": "Walkable Neighborhoods",
+      "description": "Vibrant streets, local businesses, and great public spaces",
+      "icon": "🌆"
+    },
+    {
+      "id": "climate",
+      "label": "Climate Action",
+      "description": "Fighting climate change through smarter urban design",
+      "icon": "🌱"
+    }
+  ]
+}
